@@ -1,0 +1,4 @@
+{
+  "sections": ["Added", "Changed"],
+  "heading": "## [{version}] - {date}"
+}

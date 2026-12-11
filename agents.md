@@ -138,7 +138,11 @@ Only after v1.0.0 is tagged:
 
 - Run CI on `main` and make sure all checks pass.
 - The version is the git tag; `composer.json` has no `version` field. Decide the number according to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
-- make sure CHANGELOG is up to date. CHANGELOG does not need to be exhaustive nor include a list of future improvements/roadmap items.
+- Write the version into `CHANGELOG.md` from the fragments in `changelog/unreleased/`, as the [Ympact/ci README](https://github.com/Ympact/ci#releasing) describes. The script writes the version below the empty `[Unreleased]` heading and deletes the fragments; commit both. Run it again after the release branch is updated from `main`. It needs the full history, not a shallow clone. The changelog does not need to be exhaustive nor include a list of future improvements/roadmap items.
+  ```bash
+  gh api repos/Ympact/ci/contents/changelog/changelog.mjs -H 'Accept: application/vnd.github.raw' > /tmp/changelog.mjs
+  node /tmp/changelog.mjs release <version>
+  ```
 - Make sure the [roadmap](./docs/roadmap.md) is current: remove what was released, add what came up.
 - Update `llms.txt`, the agent reference for applications that use this package.
 - Discuss what the version number should be with the team, and make sure it follows Semantic Versioning.
@@ -172,7 +176,7 @@ Tests that depend on the database driver are tagged `database` (`pest()->group('
 5. **Tests:** `./vendor/bin/pest --parallel` (use `--filter` when iterating)
 6. **Static analysis:** `./vendor/bin/phpstan analyse`. Uses larastan/larastan at level 8. Do not add new errors to the baseline or suppress them.
 7. **Documentation:** Update the docs. Use [doc stubs](/docs/stubs/) for outline and authoring notes (new and existing doc pages).
-8. **Changelog:** Update `CHANGELOG.md` with implemented features and future improvements. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
+8. **Changelog:** Add `changelog/unreleased/<branch-name>.md`, with a dash for each slash in the branch name, holding the implemented features and future improvements under `### ` sections from `changelog/config.json` (`Added`, `Changed`). Do not edit `CHANGELOG.md`: the release writes the fragments into it, and CI refuses an entry under `[Unreleased]`. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## Review behavior
 

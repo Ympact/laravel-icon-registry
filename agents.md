@@ -176,7 +176,7 @@ Tests that depend on the database driver are tagged `database` (`pest()->group('
 5. **Tests:** `./vendor/bin/pest --parallel` (use `--filter` when iterating)
 6. **Static analysis:** `./vendor/bin/phpstan analyse`. Uses larastan/larastan at level 8. Do not add new errors to the baseline or suppress them.
 7. **Documentation:** Update the docs. Use [doc stubs](/docs/stubs/) for outline and authoring notes (new and existing doc pages).
-8. **Changelog:** Add `changelog/unreleased/<branch-name>.md`, with a dash for each slash in the branch name, holding the implemented features and future improvements under `### ` sections from `changelog/config.json`. Do not edit `CHANGELOG.md`: the release writes the fragments into it. CI does not check the fragments, because this repository is public and the check is a private Ympact/ci action; an organisation member can run `node /tmp/changelog.mjs check`, fetched as the release steps show. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
+8. **Changelog:** Add `changelog/unreleased/<branch-name>.md`, with a dash for each slash in the branch name, holding the implemented features under `### ` sections from `changelog/config.json`. Do not edit `CHANGELOG.md`: the release writes the fragments into it. CI does not check the fragments, because this repository is public and the check is a private Ympact/ci action; an organisation member can run `node /tmp/changelog.mjs check`, fetched as the release steps show. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## Review behavior
 

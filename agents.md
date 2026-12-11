@@ -138,7 +138,7 @@ Only after v1.0.0 is tagged:
 
 - Run CI on `main` and make sure all checks pass.
 - The version is the git tag; `composer.json` has no `version` field. Decide the number according to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
-- Write the version into `CHANGELOG.md` from the fragments in `changelog/unreleased/`, as the [Ympact/ci README](https://github.com/Ympact/ci#releasing) describes. The script writes the version below the empty `[Unreleased]` heading and deletes the fragments; commit both. Run it again after the release branch is updated from `main`. It needs the full history, not a shallow clone. The changelog does not need to be exhaustive nor include a list of future improvements/roadmap items.
+- Write the version into `CHANGELOG.md` from the fragments in `changelog/unreleased/`, as the [Ympact/ci README](https://github.com/Ympact/ci#releasing) describes. The script writes the version below the empty `[Unreleased]` heading and deletes the fragments; commit both. Run it again after the release branch is updated from `main`. It dates the version today in UTC, or with a date given after the version; if the release pull request merges on a later day, correct the date in the heading by hand. It needs the full history, not a shallow clone. The changelog does not need to be exhaustive nor include a list of future improvements/roadmap items.
   ```bash
   gh api repos/Ympact/ci/contents/changelog/changelog.mjs -H 'Accept: application/vnd.github.raw' > /tmp/changelog.mjs
   node /tmp/changelog.mjs release <version>

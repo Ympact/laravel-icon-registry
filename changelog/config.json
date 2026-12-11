@@ -1,4 +1,11 @@
 {
-  "sections": ["Added", "Changed"],
+  "sections": [
+    "Added",
+    "Changed",
+    "Deprecated",
+    "Removed",
+    "Fixed",
+    "Security"
+  ],
   "heading": "## [{version}] - {date}"
 }
